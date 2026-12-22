@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.db
+.git
+.venv
+node_modules
+.next
+coverage
+__pycache__
+data/source/*.zip
+data/source/*.csv
+data/source/*.json

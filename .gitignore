@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Local environment and secrets
+.env
+.env.*
+!/.env.example
+
+# Build output
+dist/
+.next/
+coverage/
+*.tsbuildinfo
+
+# Logs
+*.log
+pnpm-debug.log*
+
+# Python environments, caches, and test output
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+.coverage
+htmlcov/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Dataset payloads (keep documentation and placeholders)
+/data/source/*
+!/data/source/README.md
+/data/normalized/*
+!/data/normalized/.gitkeep
+/data/quarantine/*
+!/data/quarantine/.gitkeep
+
+# Generated evaluation reports
+/evals/results/*
+!/evals/results/.gitkeep

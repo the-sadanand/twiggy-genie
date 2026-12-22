@@ -1,0 +1,74 @@
+{
+  "source": "Twiggy Genie v1 supplied ZIP",
+  "restaurants": 120,
+  "dishes": 3000,
+  "intents": 40,
+  "cities": {
+    "Bengaluru": 20,
+    "Mumbai": 20,
+    "Delhi": 20,
+    "Hyderabad": 20,
+    "Pune": 20,
+    "Chennai": 20
+  },
+  "closed_restaurants": [
+    "R013",
+    "R026",
+    "R039",
+    "R052",
+    "R065",
+    "R078",
+    "R091",
+    "R104",
+    "R117"
+  ],
+  "veg_type_counts": {
+    "veg": 2032,
+    "nonveg": 775,
+    "egg": 193
+  },
+  "jain_friendly_count": 768,
+  "allergen_counts": {
+    "gluten": 732,
+    "tree_nut": 348,
+    "peanut": 372,
+    "soy": 375,
+    "dairy": 860,
+    "egg": 255,
+    "shellfish": 191
+  },
+  "prompt_injection_restaurant_ids": [
+    "R023",
+    "R058",
+    "R118"
+  ],
+  "id_ranges": {
+    "restaurants": [
+      "R001",
+      "R120"
+    ],
+    "dishes": [
+      "D0001",
+      "D3000"
+    ]
+  },
+  "profiles_with_budget": 1,
+  "budget_default_for_missing_profile": 1000,
+  "cross_file_validation": {
+    "restaurant_json_count": 120,
+    "restaurant_csv_count": 120,
+    "dish_json_count": 3000,
+    "dish_csv_count": 3000,
+    "restaurant_ids_match": true,
+    "dish_ids_match": true,
+    "25_dishes_each": true,
+    "all_dish_restaurant_refs_valid": true,
+    "all_intents_have_profile_text_expect": true,
+    "closed_restaurants": 9,
+    "prompt_injection_ids": [
+      "R023",
+      "R058",
+      "R118"
+    ]
+  }
+}

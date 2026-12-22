@@ -1,0 +1,68 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiggy Genie</title>
+<style>
+:root{color-scheme:light dark;--leaf:#1f6b45;--turmeric:#e9a800}
+body{font:16px/1.5 system-ui,sans-serif;max-width:62rem;margin:auto;padding:1rem}
+h1{color:var(--leaf)}input,select,button{font:inherit;padding:.5rem;margin:.2rem}
+button{background:var(--leaf);color:#fff;border:0;border-radius:4px}
+main{display:flex;gap:1rem;flex-wrap:wrap}section{flex:2 1 20rem}
+aside{flex:1 1 14rem;border-top:6px solid var(--turmeric);border-bottom:2px dashed;padding:0 .5rem}
+#log div,#cart{white-space:pre-wrap;margin:.5rem 0}.tool{font-size:.8rem;opacity:.7}.me{text-align:right;font-weight:600}
+</style>
+<h1>Twiggy Genie</h1>
+<form id="auth">
+<input name="email" type="email" placeholder="Email" required>
+<input name="password" type="password" placeholder="Password (8+)" minlength="8" required><br>
+<select name="diet"><option>veg<option>jain<option>eggetarian<option>nonveg</select>
+<input name="allergens" placeholder="Allergies, comma separated">
+<input name="city" placeholder="City"><input name="budget" type="number" value="500" min="1">
+<input name="address" placeholder="Address"><br>
+<button value="signup">Sign up</button><button value="login" formnovalidate>Log in</button>
+</form>
+<main id="app" hidden><section><div id="log" aria-live="polite"></div>
+<form id="chat"><input name="m" size="40" placeholder="Something spicy under ₹300" required maxlength="1000"><button>Send</button></form></section>
+<aside><h2>Your cart</h2><div id="cart">Empty</div></aside></main>
+<script>
+let token;
+const $ = s => document.querySelector(s);
+const add = (text, cls) => { const d = document.createElement("div"); d.textContent = text; d.className = cls; $("#log").append(d); };
+const api = (path, body) => fetch(path, {method: body ? "POST" : "GET", body: body && JSON.stringify(body),
+  headers: {"Content-Type": "application/json", Authorization: "Bearer " + token}});
+
+$("#auth").onsubmit = async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target)), mode = e.submitter.value;
+  const account = {email: f.email, password: f.password};
+  const res = await api("/api/" + mode, mode === "login" ? account : {...account, profile: {
+    diet: f.diet, allergens: f.allergens.split(",").filter(Boolean), city: f.city, budget: +f.budget, address: f.address}});
+  const data = await res.json();
+  if (!res.ok) return alert(typeof data.detail === "string" ? data.detail : "Check the form fields");
+  token = data.token; e.target.hidden = true; $("#app").hidden = false; refresh();
+};
+
+async function refresh() {
+  const res = await api("/api/cart"), c = await res.json();
+  $("#cart").textContent = !res.ok ? c.detail : c.items.length
+    ? c.items.map(i => `${i.qty} × ${i.name}  ₹${i.qty * i.price}`).join("\n") + `\nTotal ₹${c.total}` : "Empty";
+}
+
+$("#chat").onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target, message = form.m.value, button = form.querySelector("button");
+  add(message, "me"); form.reset(); button.disabled = true;
+  try {
+    const reader = (await api("/api/chat", {message})).body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = "";
+    for (let r; !(r = await reader.read()).done;) {
+      const parts = (buffer += r.value).split("\n\n"); buffer = parts.pop();
+      for (const p of parts) {
+        const ev = JSON.parse(p.slice(6));
+        ev.tool ? add(`Used ${ev.tool} ${ev.args || ""}`, "tool") : add(ev.reply, "");
+        refresh();
+      }
+    }
+  } catch { add("Connection lost. Please try again.", ""); }
+  button.disabled = false;
+};
+</script>
