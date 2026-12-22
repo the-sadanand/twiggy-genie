@@ -16,7 +16,7 @@
     "eval:preflight": "tsx scripts/preflight.ts"
   },
   "devDependencies": {
-    "typescript": "^5.8.2",
+    "typescript": "^7.1.2",
     "vitest": "^3.0.8",
     "drizzle-kit": "^0.30.5",
     "tsx": "^4.19.3",
